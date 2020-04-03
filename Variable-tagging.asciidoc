@@ -4,7 +4,7 @@ By default, jbpm supports a few out-of-the-box tags, but you're not limited to t
 ## Out-of-the-box tags
 
 ### Possible values:
-* **required** - A process/case variable tagged as _required_, instructs the Kogito engine that once starting a new instance, this variable must be supplied. Otherwise, a _VariableViolationException_ is thrown.
+* **required** - A process/case variable tagged as _required_, instructs the jbpm engine that once starting a new instance, this variable must be supplied. Otherwise, a _VariableViolationException_ is thrown.
 * **readonly** - A process/case variable tagged as _readonly_, can only be set once during the process instance execution. If at any time, there is an attempt to change its value, a _VariableViolationException_ is thrown.
 
 ## Custom tags
