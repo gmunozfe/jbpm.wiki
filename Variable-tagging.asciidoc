@@ -29,16 +29,17 @@ boolean hasTag(String tag);
 
 Custom tags may be also added to the process or case by means of graphical interface, introducing a non-predefined value for the target variable. Or, they can be modified into the _bpmn_ files, as they are defined as _metaData_ under the _customTags_ node:
 
-[source, xml, subs="verbatim,quotes"]
+[source, xml]
 ----
 <bpmn2:property id="myTaggedVariable" itemSubjectRef="_approverItem">
   <bpmn2:extensionElements>
     <drools:metaData name="customTags">
-      <drools:metaValue><![CDATA[required, *myTag*]]></drools:metaValue>
+      <drools:metaValue><![CDATA[required, myTag]]></drools:metaValue> <!--1-->
     </drools:metaData>
   </bpmn2:extensionElements>
 </bpmn2:property>   
 ----
+<1> multiple tags -out-of-the-box or custom specific- are allowed.
 
 ## Security restriction tags
 Other useful behavior for variable tagging is to enforce any security restrictions based on custom tags associated with these variables. Again, this can be achieved by registering an additional event listener that can react on _beforeVariableChange_ event to apply different security constraints.
