@@ -9,7 +9,24 @@ These tags are predefined and can be selected directly.
 * **readonly** - A process variable tagged as _readonly_, can only be set once during the process instance execution. For case management, _readonly_ variables cannot be modified at case file. If at any time, there is an attempt to change its value, a _VariableViolationException_ is thrown.
 
 ## Custom tags
-As a developer, you can add any String as a tag for a process instance variable. It allows that this information is then available via event listeners.
+As a developer, you can add any String as a tag for a process instance variable. It allows that this information is then available via event listeners. This is due to `ProcessVariableChangedEvent` interface has added these two methods:
+
+[source, java]
+----
+/**
+ * List of tags associated with variable that is being changed.
+ * @return list of tags if there are any otherwise empty list
+ */
+List<String> getTags();
+
+/**
+ * Determines if variable that is being changed has given tag associated with it
+ * @param tag name of the tag
+ * @return returns true if given tag is associated with variable otherwise false
+ */
+boolean hasTag(String tag);
+----
+
 Custom tags may be also added to the process or case by means of graphical interface, introducing a non-predefined value for the target variable.   
 
 ## Security restriction tags
