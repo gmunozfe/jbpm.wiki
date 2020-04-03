@@ -14,4 +14,28 @@ Custom tags may be also added to the process or case by means of graphical inter
 
 ## Security restriction tags
 Other useful behavior for variable tagging is to enforce any security restrictions based on custom tags associated with these variables. Again, this can be achieved by registering an additional event listener that can react on _beforeVariableChange_ event to apply different security constraints.
-There is a special tag _**restricted**_ that can be used with the provided _VariableGuardProcessEventListener_ from granted modification of that variable based on the required role and the current role of the user (obtained from the configured Identity Provider) 
+
+There is a special tag _**restricted**_ that can be used with the provided `VariableGuardProcessEventListener` from granted modification of that variable based on the required role and the current role of the user (obtained from the configured Identity Provider).
+
+This `VariableGuardProcessEventListener` extends from `DefaultProcessEventListener` and supports two different constructors (with explicit custom tag or without it -i.e, considers _restricted_ as default tag): 
+
+[source, java]
+----
+public VariableGuardProcessEventListener(String requiredRole, IdentityProvider identityProvider) {        
+    this("restricted", requiredRole, identityProvider);
+}
+
+public VariableGuardProcessEventListener(String tag, String requiredRole, IdentityProvider identityProvider) {
+    this.tag = tag;
+    this.requiredRole = requiredRole;
+    this.identityProvider = identityProvider;
+}
+----
+
+So, basically the event listener must be added to the session with the allowed role name and the identity provider that returns the user role: 
+
+[source, java]
+----
+ksession.addEventListener(new VariableGuardProcessEventListener("AdminRole",myIdentityProvider));
+----
+
