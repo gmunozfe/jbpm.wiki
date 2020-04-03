@@ -39,7 +39,7 @@ Custom tags may be also added to the process or case by means of graphical inter
   </bpmn2:extensionElements>
 </bpmn2:property>   
 ----
-<1> multiple tags -out-of-the-box or custom specific- are allowed.
+<1> multiple tags (out-of-the-box and/or custom-specific) are allowed.
 
 ## Security restriction tags
 Other useful behavior for variable tagging is to enforce any security restrictions based on custom tags associated with these variables. Again, this can be achieved by registering an additional event listener that can react on _beforeVariableChange_ event to apply different security constraints.
