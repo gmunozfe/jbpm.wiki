@@ -1,11 +1,21 @@
-Variable tagging allows developers to hint jbpm for extra behaviour to a specific process variable. Tags can be used by process or case instances. Tags are simple String values that are added as metadata to a specific variable. A process/case instance variable can have multiple tags associated with it.
-By default, jbpm supports a few out-of-the-box tags, but you're not limited to those. You can also create your own.
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+Variable tagging allows developers to hint jBPM for extra behavior to a specific process variable. Tags can be used by process or case instances. Tags are simple String values that are added as metadata to a specific variable. A process/case instance variable can have multiple tags associated with it.
+By default, jBPM supports a few out-of-the-box tags.
+
+IMPORTANT: You're not limited to these out-of-the-box tags. You can also create your own custom tags.
 
 ## Out-of-the-box tags
 These tags are predefined and can be selected directly.
 
 ### Possible values:
-* **required** - A process variable tagged as _required_, instructs the jbpm engine that once starting a new instance, this variable must be supplied. Same for case management, the _required_ variable must be present when starting/reopening the case or adding data to case file. Otherwise, a _VariableViolationException_ is thrown.
+* **required** - A process variable tagged as _required_, instructs the jBPM engine that once starting a new instance, this variable must be supplied. Same for case management, the _required_ variable must be present when starting a case. Otherwise, a _VariableViolationException_ is thrown.
 * **readonly** - A process variable tagged as _readonly_, can only be set once during the process instance execution. For case management, _readonly_ variables cannot be modified at case file. If at any time, there is an attempt to change its value, a _VariableViolationException_ is thrown.
 
 ## Custom tags
@@ -27,11 +37,12 @@ List<String> getTags();
 boolean hasTag(String tag);
 ----
 
-Custom tags may be also added to the process or case by means of business central graphical interface, introducing a non-predefined value for the target variable. 
+Custom tags may be also added to the process or case by means of Business Central, introducing a non-predefined value for the target variable. 
 
-[[images/process_variables_bc.png]]
+image::https://user-images.githubusercontent.com/1962786/78351028-acecd300-7595-11ea-8729-7e2ab1e575b5.png[]
 
-They can also be modified into the _bpmn_ files, as they are defined as _metaData_ under the _customTags_ node:
+
+TIP: Variable tags can also be handled into the _bpmn_ files, as they are defined as _metaData_ under the _customTags_ node
 
 [source, xml]
 ----
@@ -43,7 +54,7 @@ They can also be modified into the _bpmn_ files, as they are defined as _metaDat
   </bpmn2:extensionElements>
 </bpmn2:property>   
 ----
-<1> multiple tags (out-of-the-box and/or custom-specific) are allowed.
+<1> _multiple tags (out-of-the-box and/or custom-specific) are allowed_
 
 ## Security restriction tags
 Other useful behavior for variable tagging is to enforce any security restrictions based on custom tags associated with these variables. Again, this can be achieved by registering an additional event listener that can react on _beforeVariableChange_ event to apply different security constraints.
@@ -73,4 +84,9 @@ ksession.addEventListener(new VariableGuardProcessEventListener("AdminRole", myI
 ----
 
 `VariableGuardProcessEventListener` will react before variable change to check if the variable has tagged with a security constraint tag and in this case, it will raise a _VariableViolationException_ if the user role is not the required one.
+
+
+NOTE: For case management, security policies for variables implemented through `VariableGuardProcessEventListener` are executed before starting a case, reopening it or adding data to a case file. 
+
+CAUTION: For other custom tags, it is possible also to react after variable change in the same scenarios by implementing `afterVariableChanged` in the custom event listener.
 
