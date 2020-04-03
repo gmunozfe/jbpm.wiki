@@ -9,7 +9,7 @@ These tags are predefined and can be selected directly.
 * **readonly** - A process variable tagged as _readonly_, can only be set once during the process instance execution. For case management, _readonly_ variables cannot be modified at case file. If at any time, there is an attempt to change its value, a _VariableViolationException_ is thrown.
 
 ## Custom tags
-As a developer, you can add any String as a tag for a process instance variable. It allows that this information is then available via event listeners. This is due to `ProcessVariableChangedEvent` interface has added these two methods:
+As a developer, you can add any String as a tag for a process/case instance variable, apart from out-of-the-box ones. It allows that this information is then available via event listeners. This is due to `ProcessVariableChangedEvent` interface has added these two methods:
 
 [source, java]
 ----
@@ -27,7 +27,18 @@ List<String> getTags();
 boolean hasTag(String tag);
 ----
 
-Custom tags may be also added to the process or case by means of graphical interface, introducing a non-predefined value for the target variable.   
+Custom tags may be also added to the process or case by means of graphical interface, introducing a non-predefined value for the target variable. Or, they can be modified into the _bpmn_ files, as they are defined as _metaData_ under the _customTags_ node:
+
+[source, xml]
+----
+<bpmn2:property id="myTaggedVariable" itemSubjectRef="_approverItem">
+  <bpmn2:extensionElements>
+    <drools:metaData name="customTags">
+      <drools:metaValue><![CDATA[required, **myTag**]]></drools:metaValue>
+    </drools:metaData>
+  </bpmn2:extensionElements>
+</bpmn2:property>   
+----
 
 ## Security restriction tags
 Other useful behavior for variable tagging is to enforce any security restrictions based on custom tags associated with these variables. Again, this can be achieved by registering an additional event listener that can react on _beforeVariableChange_ event to apply different security constraints.
