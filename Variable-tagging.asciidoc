@@ -29,8 +29,7 @@ boolean hasTag(String tag);
 
 Custom tags may be also added to the process or case by means of graphical interface, introducing a non-predefined value for the target variable. Or, they can be modified into the _bpmn_ files, as they are defined as _metaData_ under the _customTags_ node:
 
-[source, xml]
-[subs="quotes"]
+[source, xml, subs="verbatim,quotes"]
 ----
 <bpmn2:property id="myTaggedVariable" itemSubjectRef="_approverItem">
   <bpmn2:extensionElements>
