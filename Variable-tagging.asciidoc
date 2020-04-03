@@ -29,6 +29,7 @@ boolean hasTag(String tag);
 
 Custom tags may be also added to the process or case by means of business central graphical interface, introducing a non-predefined value for the target variable. 
 
+[[images/process_variables_bc.png]]
 
 They can also be modified into the _bpmn_ files, as they are defined as _metaData_ under the _customTags_ node:
 
