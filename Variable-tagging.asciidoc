@@ -31,7 +31,7 @@ Custom tags may be also added to the process or case by means of graphical inter
 
 [source, xml]
 ----
-<bpmn2:property id="myTaggedVariable" itemSubjectRef="_approverItem">
+<bpmn2:property id="myTaggedVariable" itemSubjectRef="_myTaggedVariableItem">
   <bpmn2:extensionElements>
     <drools:metaData name="customTags">
       <drools:metaValue><![CDATA[required, myTag]]></drools:metaValue> <!--1-->
