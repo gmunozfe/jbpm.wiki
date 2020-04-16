@@ -90,3 +90,4 @@ NOTE: For case management, security policies for variables implemented through `
 
 CAUTION: For other custom tags, it is possible also to react after variable change in the same scenarios by implementing `afterVariableChanged` in the custom event listener.
 
+TIP: https://github.com/kiegroup/kogito-runtimes[Kogito] (next generation of cloud-native business automation for building intelligent applications as evolution of Drools, jBPM and OptaPlanner) supports more variable tagging out-of-the-box: `internal`, `input`, `output`, `business-relevant` and `tracked`.
