@@ -16,7 +16,7 @@ These tags are predefined and can be selected directly.
 
 ### Possible values:
 * **required** - A process variable tagged as _required_, instructs the jBPM engine that once starting a new instance, this variable must be supplied. Same for case management, the _required_ variable must be present when starting a case. Otherwise, a _VariableViolationException_ is thrown.
-* **readonly** - A process variable tagged as _readonly_, can only be set once during the process instance execution. For case management, _readonly_ variables cannot be modified at case file. If at any time, there is an attempt to change its value, a _VariableViolationException_ is thrown.
+* **readonly** - A process variable tagged as _readonly_, can only be set once during the process instance execution. In the same way, for case management, _readonly_ variables can only be assigned once (either before starting the case or after started). If at any time, there is an attempt to change its value, a _VariableViolationException_ is thrown.
 
 ## Custom tags
 As a developer, you can add any String as a tag for a process/case instance variable, apart from out-of-the-box ones. It allows that this information is then available via event listeners. This is due to `ProcessVariableChangedEvent` interface has added these two methods:
